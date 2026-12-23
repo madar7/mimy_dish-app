@@ -1,0 +1,994 @@
+{
+  "users": [
+    {
+      "id": "usr_ddf509a73e6b",
+      "name": "Ibrahim Hassan",
+      "email": "tarteelnet9@gmail.com",
+      "phone": "+252907730868",
+      "passwordHash": "fbf4d2e08f2571509622bddbeac94366:2998376cc5675adf7ef601591e661827cf8287968c7f810782726ec246ad66e15fd80c6602c2f05de68e723ac0eb603e5c7c3485fdb5d5de6506e7f50c28dc18",
+      "role": "customer",
+      "favoriteRestaurantIds": [],
+      "active": true,
+      "createdAt": "2026-12-22T19:38:16.645Z",
+      "updatedAt": "2026-12-22T19:38:16.645Z"
+    }
+  ],
+  "addresses": [],
+  "categories": [
+    {
+      "id": "cat_somali",
+      "name": "Somali",
+      "slug": "somali",
+      "description": "Authentic Somali bariis, suqaar, sambuus & shaah",
+      "sortOrder": 0,
+      "active": true
+    },
+    {
+      "id": "cat_pizza",
+      "name": "Pizza",
+      "slug": "pizza",
+      "description": "Wood-fired crusts and seasonal toppings",
+      "sortOrder": 1,
+      "active": true
+    },
+    {
+      "id": "cat_burger",
+      "name": "Burgers",
+      "slug": "burger",
+      "description": "Smashed patties and toasted brioche",
+      "sortOrder": 2,
+      "active": true
+    },
+    {
+      "id": "cat_chicken",
+      "name": "Chicken",
+      "slug": "chicken",
+      "description": "Crispy glazed tenders and rotisserie cuts",
+      "sortOrder": 3,
+      "active": true
+    },
+    {
+      "id": "cat_drinks",
+      "name": "Drinks",
+      "slug": "drinks",
+      "description": "Cold-pressed coolers and iced botanicals",
+      "sortOrder": 4,
+      "active": true
+    },
+    {
+      "id": "cat_rice",
+      "name": "Rice",
+      "slug": "rice",
+      "description": "Aromatic biryanis and saffron bowls",
+      "sortOrder": 5,
+      "active": true
+    }
+  ],
+  "restaurants": [
+    {
+      "id": "rest_forno",
+      "ownerId": "system_partner",
+      "name": "Mimy Dish",
+      "slug": "mimy-dish",
+      "description": "72-hour fermented Neapolitan dough blistered in a 900°F oak oven with San Marzano tomatoes and buffalo mozzarella.",
+      "cuisine": "Pizza & Somali Grill",
+      "address": "Wadada Maka Al-Mukarama, KM4",
+      "city": "Mogadishu",
+      "phone": "+252 61 523 1094",
+      "coverImage": "/src/assets/images/food_artisan_pizza_1797967619814.jpg",
+      "logoText": "MD",
+      "openingHours": "11:00 AM – 11:00 PM",
+      "isOpen": true,
+      "approvalStatus": "approved",
+      "rating": 4.9,
+      "reviewCount": 184,
+      "deliveryTimeMin": 24,
+      "deliveryFee": 1.5,
+      "minOrderAmount": 8,
+      "commissionRate": 0.14,
+      "lat": 2.0469,
+      "lng": 45.3182,
+      "createdAt": "2026-09-23T19:32:25.096Z",
+      "updatedAt": "2026-12-22T19:32:25.095Z",
+      "logoUrl": "/src/assets/images/mimy_dish_md_logo_1797997047671.jpg"
+    },
+    {
+      "id": "rest_hearth",
+      "ownerId": "system_partner",
+      "name": "Hearth Smash Co.",
+      "slug": "hearth-smash-co",
+      "description": "Dry-aged chuck patties seared lace-crisp on cast iron, paired with aged cheddar, house pickles, and rosemary shoestring fries.",
+      "cuisine": "Burgers & Fries",
+      "address": "Xaafadda Waberi, agagaarka Airport Road",
+      "city": "Mogadishu",
+      "phone": "+252 61 548 2772",
+      "coverImage": "/src/assets/images/food_smash_burger_1797967620149.jpg",
+      "logoText": "HS",
+      "openingHours": "11:30 AM – 12:00 AM",
+      "isOpen": true,
+      "approvalStatus": "approved",
+      "rating": 4.8,
+      "reviewCount": 241,
+      "deliveryTimeMin": 20,
+      "deliveryFee": 1.25,
+      "minOrderAmount": 7,
+      "commissionRate": 0.15,
+      "lat": 2.0285,
+      "lng": 45.3121,
+      "createdAt": "2026-10-08T19:32:25.096Z",
+      "updatedAt": "2026-12-22T19:32:25.095Z"
+    },
+    {
+      "id": "rest_saffron",
+      "ownerId": "system_partner",
+      "name": "Saffron Grain",
+      "slug": "saffron-grain",
+      "description": "Slow-steamed royal biryanis layered with Kashmiri saffron, caramelized shallots, charred meats, and cool mint yogurt.",
+      "cuisine": "Somali Rice & Grill",
+      "address": "Xaafadda Hamar Weyne, Via Roma",
+      "city": "Mogadishu",
+      "phone": "+252 61 561 9330",
+      "coverImage": "/src/assets/images/food_spiced_rice_1797967619456.jpg",
+      "logoText": "SG",
+      "openingHours": "12:00 PM – 10:30 PM",
+      "isOpen": true,
+      "approvalStatus": "approved",
+      "rating": 4.9,
+      "reviewCount": 162,
+      "deliveryTimeMin": 28,
+      "deliveryFee": 1.5,
+      "minOrderAmount": 8,
+      "commissionRate": 0.14,
+      "lat": 2.0352,
+      "lng": 45.3414,
+      "createdAt": "2026-10-15T19:32:25.096Z",
+      "updatedAt": "2026-12-22T19:32:25.095Z"
+    },
+    {
+      "id": "rest_ember",
+      "ownerId": "system_partner",
+      "name": "Ember Coop",
+      "slug": "ember-coop",
+      "description": "Double-dredged buttermilk chicken tossed in hot honey chili glaze, roasted sesame, and bright pickled fennel slaw.",
+      "cuisine": "Crispy Chicken",
+      "address": "Xaafadda Wadajir, Isgoyska Soobe",
+      "city": "Mogadishu",
+      "phone": "+252 61 570 4118",
+      "coverImage": "/src/assets/images/food_crispy_chicken_1797967620021.jpg",
+      "logoText": "EC",
+      "openingHours": "11:00 AM – 11:30 PM",
+      "isOpen": true,
+      "approvalStatus": "approved",
+      "rating": 4.7,
+      "reviewCount": 138,
+      "deliveryTimeMin": 22,
+      "deliveryFee": 1.5,
+      "minOrderAmount": 7,
+      "commissionRate": 0.15,
+      "lat": 2.0338,
+      "lng": 45.2975,
+      "createdAt": "2026-10-28T19:32:25.096Z",
+      "updatedAt": "2026-12-22T19:32:25.095Z"
+    },
+    {
+      "id": "rest_verbena",
+      "ownerId": "system_partner",
+      "name": "Verbena Pour",
+      "slug": "verbena-pour",
+      "description": "Botanical iced teas, sparkling citrus coolers, and seasonal fruit infusions crafted fresh to order.",
+      "cuisine": "Drinks & Fresh Juice",
+      "address": "Xeebta Liido, Cabdicasiis",
+      "city": "Mogadishu",
+      "phone": "+252 61 589 2450",
+      "coverImage": "/src/assets/images/food_craft_drinks_1797967620111.jpg",
+      "logoText": "VP",
+      "openingHours": "9:00 AM – 9:30 PM",
+      "isOpen": true,
+      "approvalStatus": "approved",
+      "rating": 4.8,
+      "reviewCount": 96,
+      "deliveryTimeMin": 16,
+      "deliveryFee": 1,
+      "minOrderAmount": 5,
+      "commissionRate": 0.12,
+      "lat": 2.0642,
+      "lng": 45.3563,
+      "createdAt": "2026-11-12T19:32:25.096Z",
+      "updatedAt": "2026-12-22T19:32:25.095Z"
+    },
+    {
+      "id": "rest_marigold",
+      "ownerId": "system_partner",
+      "name": "Marigold Kitchen",
+      "slug": "marigold-kitchen",
+      "description": "Neighborhood family table serving herb-roasted chicken rice platters and wood-baked flatbreads.",
+      "cuisine": "Rice & Somali Comfort",
+      "address": "Degmada 26 June, Jigjiga Yar",
+      "city": "Hargeisa",
+      "phone": "+252 63 433 8912",
+      "coverImage": "/src/assets/images/hero_foodfuse_spread_1797967621160.jpg",
+      "logoText": "MK",
+      "openingHours": "12:00 PM – 10:00 PM",
+      "isOpen": true,
+      "approvalStatus": "approved",
+      "rating": 4.6,
+      "reviewCount": 28,
+      "deliveryTimeMin": 30,
+      "deliveryFee": 1.5,
+      "minOrderAmount": 8,
+      "commissionRate": 0.15,
+      "lat": 9.56,
+      "lng": 44.065,
+      "createdAt": "2026-12-18T19:32:25.096Z",
+      "updatedAt": "2026-12-22T19:32:25.095Z"
+    }
+  ],
+  "products": [
+    {
+      "id": "prod_margherita",
+      "restaurantId": "rest_forno",
+      "categoryId": "cat_pizza",
+      "name": "Margherita Pizza",
+      "description": "Crushed San Marzano tomatoes, fresh buffalo mozzarella, torn sweet basil, and first-press olive oil on blistered dough.",
+      "price": 12.99,
+      "imageUrl": "/src/assets/images/food_artisan_pizza_1797967619814.jpg",
+      "isAvailable": true,
+      "isPopular": true,
+      "prepTimeMin": 12,
+      "dietaryTags": [
+        "Vegetarian"
+      ],
+      "createdAt": "2026-09-23T19:32:25.096Z",
+      "updatedAt": "2026-12-22T19:32:25.095Z"
+    },
+    {
+      "id": "prod_diavola",
+      "restaurantId": "rest_forno",
+      "categoryId": "cat_pizza",
+      "name": "Calabrian Chili Diavola",
+      "description": "Crisp soppressata, Calabrian chili honey, smoked provolone, and charred oregano leaves.",
+      "price": 19,
+      "imageUrl": "/src/assets/images/food_artisan_pizza_1797967619814.jpg",
+      "isAvailable": true,
+      "isPopular": true,
+      "prepTimeMin": 14,
+      "dietaryTags": [
+        "Spicy"
+      ],
+      "createdAt": "2026-09-28T19:32:25.096Z",
+      "updatedAt": "2026-12-22T19:32:25.095Z"
+    },
+    {
+      "id": "prod_truffle_pie",
+      "restaurantId": "rest_forno",
+      "categoryId": "cat_pizza",
+      "name": "Wild Mushroom & Thyme Pie",
+      "description": "Roasted cremini, garlic ricotta cream, aged parmigiano, and fresh lemon thyme.",
+      "price": 18.5,
+      "imageUrl": "/src/assets/images/food_artisan_pizza_1797967619814.jpg",
+      "isAvailable": true,
+      "isPopular": false,
+      "prepTimeMin": 14,
+      "dietaryTags": [
+        "Vegetarian"
+      ],
+      "createdAt": "2026-10-03T19:32:25.096Z",
+      "updatedAt": "2026-12-22T19:32:25.095Z"
+    },
+    {
+      "id": "prod_smash_double",
+      "restaurantId": "rest_hearth",
+      "categoryId": "cat_burger",
+      "name": "Classic Burger",
+      "description": "Two lace-crisp aged beef patties, double sharp cheddar, pickled jalapeños, charred onions, and herb sauce on brioche.",
+      "price": 9.99,
+      "imageUrl": "/src/assets/images/food_smash_burger_1797967620149.jpg",
+      "isAvailable": true,
+      "isPopular": true,
+      "prepTimeMin": 10,
+      "dietaryTags": [
+        "Chef Pick"
+      ],
+      "createdAt": "2026-10-09T19:32:25.096Z",
+      "updatedAt": "2026-12-22T19:32:25.095Z"
+    },
+    {
+      "id": "prod_rosemary_fries",
+      "restaurantId": "rest_hearth",
+      "categoryId": "cat_burger",
+      "name": "Rosemary Shoestring Fries",
+      "description": "Hand-cut crispy potatoes dusted with flaky sea salt, fried rosemary, and roasted garlic aioli.",
+      "price": 6.5,
+      "imageUrl": "/src/assets/images/food_smash_burger_1797967620149.jpg",
+      "isAvailable": true,
+      "isPopular": false,
+      "prepTimeMin": 8,
+      "dietaryTags": [
+        "Vegetarian",
+        "Gluten-Free"
+      ],
+      "createdAt": "2026-10-13T19:32:25.096Z",
+      "updatedAt": "2026-12-22T19:32:25.095Z"
+    },
+    {
+      "id": "prod_smokehouse",
+      "restaurantId": "rest_hearth",
+      "categoryId": "cat_burger",
+      "name": "Ember Bacon Melt",
+      "description": "Double smash patties with applewood smoked bacon, caramelized shallots, and smoked paprika mayo.",
+      "price": 16.9,
+      "imageUrl": "/src/assets/images/food_smash_burger_1797967620149.jpg",
+      "isAvailable": true,
+      "isPopular": true,
+      "prepTimeMin": 12,
+      "dietaryTags": [
+        "House Special"
+      ],
+      "createdAt": "2026-10-18T19:32:25.096Z",
+      "updatedAt": "2026-12-22T19:32:25.095Z"
+    },
+    {
+      "id": "prod_biryani",
+      "restaurantId": "rest_saffron",
+      "categoryId": "cat_rice",
+      "name": "Saffron Chicken Biryani",
+      "description": "Long-grain basmati rice steamed with spiced charred chicken, saffron threads, crispy shallots, pomegranate, and mint raita.",
+      "price": 17.5,
+      "imageUrl": "/src/assets/images/food_spiced_rice_1797967619456.jpg",
+      "isAvailable": true,
+      "isPopular": true,
+      "prepTimeMin": 15,
+      "dietaryTags": [
+        "Halal",
+        "Gluten-Free"
+      ],
+      "createdAt": "2026-10-15T19:32:25.096Z",
+      "updatedAt": "2026-12-22T19:32:25.095Z"
+    },
+    {
+      "id": "prod_lamb_pulao",
+      "restaurantId": "rest_saffron",
+      "categoryId": "cat_rice",
+      "name": "Slow-Braised Lamb Pulao",
+      "description": "Tender cardamom-braised lamb over golden broth-infused rice with toasted almonds and cucumber herb yogurt.",
+      "price": 20.5,
+      "imageUrl": "/src/assets/images/food_spiced_rice_1797967619456.jpg",
+      "isAvailable": true,
+      "isPopular": false,
+      "prepTimeMin": 18,
+      "dietaryTags": [
+        "Halal"
+      ],
+      "createdAt": "2026-10-21T19:32:25.096Z",
+      "updatedAt": "2026-12-22T19:32:25.095Z"
+    },
+    {
+      "id": "prod_honey_chicken",
+      "restaurantId": "rest_ember",
+      "categoryId": "cat_chicken",
+      "name": "Honey Chili Crispy Chicken",
+      "description": "Golden buttermilk fried chicken glazed in warm honey chili sauce, toasted sesame, scallions, and crisp purple slaw.",
+      "price": 15.75,
+      "imageUrl": "/src/assets/images/food_crispy_chicken_1797967620021.jpg",
+      "isAvailable": true,
+      "isPopular": true,
+      "prepTimeMin": 12,
+      "dietaryTags": [
+        "Spicy",
+        "Popular"
+      ],
+      "createdAt": "2026-10-28T19:32:25.096Z",
+      "updatedAt": "2026-12-22T19:32:25.095Z"
+    },
+    {
+      "id": "prod_garlic_wings",
+      "restaurantId": "rest_ember",
+      "categoryId": "cat_chicken",
+      "name": "Charred Garlic Soy Tenders",
+      "description": "Six double-crisp chicken tenders tossed in roasted garlic soy reduction with pickled radish.",
+      "price": 13.5,
+      "imageUrl": "/src/assets/images/food_crispy_chicken_1797967620021.jpg",
+      "isAvailable": true,
+      "isPopular": false,
+      "prepTimeMin": 11,
+      "dietaryTags": [
+        "Popular"
+      ],
+      "createdAt": "2026-11-02T19:32:25.096Z",
+      "updatedAt": "2026-12-22T19:32:25.095Z"
+    },
+    {
+      "id": "prod_mango_cooler",
+      "restaurantId": "rest_verbena",
+      "categoryId": "cat_drinks",
+      "name": "Mango Passionfruit Cooler",
+      "description": "Sparkling chilled botanical soda layered with Alphonso mango, passionfruit pulp, fresh mint, and dried orange.",
+      "price": 6.75,
+      "imageUrl": "/src/assets/images/food_craft_drinks_1797967620111.jpg",
+      "isAvailable": true,
+      "isPopular": true,
+      "prepTimeMin": 4,
+      "dietaryTags": [
+        "Vegan",
+        "Caffeine-Free"
+      ],
+      "createdAt": "2026-11-12T19:32:25.096Z",
+      "updatedAt": "2026-12-22T19:32:25.095Z"
+    },
+    {
+      "id": "prod_hibiscus_tea",
+      "restaurantId": "rest_verbena",
+      "categoryId": "cat_drinks",
+      "name": "Iced Hibiscus Citrus Tea",
+      "description": "Ruby steeped hibiscus blossoms finished with blood orange, crisp mint, and raw agave.",
+      "price": 5.95,
+      "imageUrl": "/src/assets/images/food_craft_drinks_1797967620111.jpg",
+      "isAvailable": true,
+      "isPopular": true,
+      "prepTimeMin": 4,
+      "dietaryTags": [
+        "Vegan"
+      ],
+      "createdAt": "2026-11-13T19:32:25.096Z",
+      "updatedAt": "2026-12-22T19:32:25.095Z"
+    },
+    {
+      "id": "prod_bariis_iskukaris",
+      "restaurantId": "rest_saffron",
+      "categoryId": "cat_somali",
+      "name": "Bariis Isku-karis Hilib Ari",
+      "description": "Traditional Somali spiced basmati rice with tender goat meat, sweet raisins, banana, and fresh lime.",
+      "price": 7.5,
+      "imageUrl": "/src/assets/images/somali_bariis_iskukaris_1798015947716.jpg",
+      "isAvailable": true,
+      "isPopular": true,
+      "prepTimeMin": 18,
+      "dietaryTags": [
+        "Halal",
+        "Somali Classic"
+      ],
+      "createdAt": "2026-12-23T08:54:38.988Z",
+      "updatedAt": "2026-12-23T08:54:38.988Z"
+    },
+    {
+      "id": "prod_suqaar_baasto",
+      "restaurantId": "rest_forno",
+      "categoryId": "cat_somali",
+      "name": "Suqaar & Baasto",
+      "description": "Sautéed spiced beef suqaar with peppers and cilantro over golden Somali pasta and fresh lime.",
+      "price": 6.5,
+      "imageUrl": "/src/assets/images/somali_suqaar_baasto_1798015946285.jpg",
+      "isAvailable": true,
+      "isPopular": true,
+      "prepTimeMin": 15,
+      "dietaryTags": [
+        "Halal",
+        "Somali Classic"
+      ],
+      "createdAt": "2026-12-23T08:54:38.988Z",
+      "updatedAt": "2026-12-23T08:54:38.988Z"
+    },
+    {
+      "id": "prod_sambuus",
+      "restaurantId": "rest_forno",
+      "categoryId": "cat_somali",
+      "name": "Sambuus (6 pcs)",
+      "description": "Crispy golden triangular pastries filled with seasoned minced beef, onions, and green chili.",
+      "price": 4,
+      "imageUrl": "/src/assets/images/somali_sambuus_malawax_1798015948560.jpg",
+      "isAvailable": true,
+      "isPopular": true,
+      "prepTimeMin": 10,
+      "dietaryTags": [
+        "Halal",
+        "Snack"
+      ],
+      "createdAt": "2026-12-23T08:54:38.988Z",
+      "updatedAt": "2026-12-23T08:54:38.988Z"
+    },
+    {
+      "id": "prod_malawax",
+      "restaurantId": "rest_marigold",
+      "categoryId": "cat_somali",
+      "name": "Malawax & Malab",
+      "description": "Warm lightly sweetened Somali crepes drizzled with natural honey and a pinch of cardamom.",
+      "price": 3.5,
+      "imageUrl": "/src/assets/images/somali_sambuus_malawax_1798015948560.jpg",
+      "isAvailable": true,
+      "isPopular": false,
+      "prepTimeMin": 8,
+      "dietaryTags": [
+        "Vegetarian",
+        "Breakfast"
+      ],
+      "createdAt": "2026-12-23T08:54:38.988Z",
+      "updatedAt": "2026-12-23T08:54:38.988Z"
+    },
+    {
+      "id": "prod_shaah_cadeys",
+      "restaurantId": "rest_verbena",
+      "categoryId": "cat_somali",
+      "name": "Shaah Cadeys (Spiced Milk Tea)",
+      "description": "Authentic Somali black tea gently brewed with milk, cardamom pods, cinnamon, and cloves.",
+      "price": 1.5,
+      "imageUrl": "/src/assets/images/somali_shaah_cadeys_1798015946189.jpg",
+      "isAvailable": true,
+      "isPopular": true,
+      "prepTimeMin": 5,
+      "dietaryTags": [
+        "Halal",
+        "Hot Drink"
+      ],
+      "createdAt": "2026-12-23T08:54:38.988Z",
+      "updatedAt": "2026-12-23T08:54:38.988Z"
+    },
+    {
+      "id": "prod_casiir_cambe",
+      "restaurantId": "rest_verbena",
+      "categoryId": "cat_drinks",
+      "name": "Casiir Cambe (Fresh Mango)",
+      "description": "Thick chilled fresh Somali mango juice blended to order with a hint of lime.",
+      "price": 2.5,
+      "imageUrl": "/src/assets/images/somali_shaah_cadeys_1798015946189.jpg",
+      "isAvailable": true,
+      "isPopular": false,
+      "prepTimeMin": 4,
+      "dietaryTags": [
+        "Vegan",
+        "Fresh"
+      ],
+      "createdAt": "2026-12-23T08:54:38.988Z",
+      "updatedAt": "2026-12-23T08:54:38.988Z"
+    }
+  ],
+  "drivers": [],
+  "carts": [],
+  "orders": [
+    {
+      "id": "ord_seed_1",
+      "orderNumber": "FF-1001",
+      "customerId": "guest_archive_1",
+      "customerName": "Maya Patel",
+      "customerPhone": "+1 (555) 110-4421",
+      "restaurantId": "rest_forno",
+      "restaurantName": "Mimy Dish",
+      "driverId": null,
+      "driverName": "Archive Courier",
+      "items": [
+        {
+          "productId": "prod_margherita",
+          "name": "Wood-Fired Margherita",
+          "unitPrice": 16.5,
+          "quantity": 2,
+          "lineTotal": 33
+        }
+      ],
+      "subtotal": 33,
+      "discount": 0,
+      "deliveryFee": 2.99,
+      "tax": 2.64,
+      "total": 38.63,
+      "commissionAmount": 4.62,
+      "restaurantPayout": 28.38,
+      "driverPayout": 4.5,
+      "deliveryAddress": {
+        "label": "Home",
+        "city": "Muqdisho",
+        "lat": 40.7351,
+        "lng": -74.0044,
+        "neighborhood": "Hodan",
+        "nearbyPlace": "Isgoyska Banaadir",
+        "landmark": "Agagaarka Masjidka"
+      },
+      "paymentMethod": "card",
+      "paymentStatus": "paid",
+      "status": "delivered",
+      "progressStep": 6,
+      "customerRated": true,
+      "timeline": [
+        {
+          "status": "pending",
+          "label": "Order placed",
+          "timestamp": "2026-12-16T17:32:25.096Z",
+          "actorRole": "customer"
+        },
+        {
+          "status": "delivered",
+          "label": "Delivered",
+          "timestamp": "2026-12-16T18:32:25.096Z",
+          "actorRole": "driver"
+        }
+      ],
+      "createdAt": "2026-12-16T17:32:25.096Z",
+      "updatedAt": "2026-12-16T18:32:25.096Z",
+      "restaurantPhone": "+252 61 523 1094"
+    },
+    {
+      "id": "ord_seed_2",
+      "orderNumber": "FF-1002",
+      "customerId": "guest_archive_2",
+      "customerName": "Liam Chen",
+      "customerPhone": "+1 (555) 294-7820",
+      "restaurantId": "rest_hearth",
+      "restaurantName": "Hearth Smash Co.",
+      "driverId": null,
+      "driverName": "Archive Courier",
+      "items": [
+        {
+          "productId": "prod_smash_double",
+          "name": "Classic Double Smash",
+          "unitPrice": 15.25,
+          "quantity": 2,
+          "lineTotal": 30.5
+        },
+        {
+          "productId": "prod_rosemary_fries",
+          "name": "Rosemary Shoestring Fries",
+          "unitPrice": 6.5,
+          "quantity": 1,
+          "lineTotal": 6.5
+        }
+      ],
+      "subtotal": 37,
+      "discount": 3.7,
+      "deliveryFee": 2.49,
+      "tax": 2.66,
+      "total": 38.45,
+      "commissionAmount": 5.55,
+      "restaurantPayout": 31.45,
+      "driverPayout": 4.5,
+      "couponCode": "WELCOME10",
+      "deliveryAddress": {
+        "label": "Studio",
+        "city": "Muqdisho",
+        "lat": 40.7209,
+        "lng": -73.9989,
+        "neighborhood": "Waberi",
+        "nearbyPlace": "KM4 Junction",
+        "landmark": "Dhinaca Hotel Maka"
+      },
+      "paymentMethod": "card",
+      "paymentStatus": "paid",
+      "status": "delivered",
+      "progressStep": 6,
+      "customerRated": true,
+      "timeline": [
+        {
+          "status": "pending",
+          "label": "Order placed",
+          "timestamp": "2026-12-17T16:32:25.096Z",
+          "actorRole": "customer"
+        },
+        {
+          "status": "delivered",
+          "label": "Delivered",
+          "timestamp": "2026-12-17T17:32:25.096Z",
+          "actorRole": "driver"
+        }
+      ],
+      "createdAt": "2026-12-17T16:32:25.096Z",
+      "updatedAt": "2026-12-17T17:32:25.096Z",
+      "restaurantPhone": "+252 61 548 2772"
+    },
+    {
+      "id": "ord_seed_3",
+      "orderNumber": "FF-1003",
+      "customerId": "guest_archive_3",
+      "customerName": "Sofia Alvarez",
+      "customerPhone": "+1 (555) 643-9082",
+      "restaurantId": "rest_saffron",
+      "restaurantName": "Saffron Grain",
+      "driverId": null,
+      "driverName": "Archive Courier",
+      "items": [
+        {
+          "productId": "prod_biryani",
+          "name": "Saffron Chicken Biryani",
+          "unitPrice": 17.5,
+          "quantity": 2,
+          "lineTotal": 35
+        }
+      ],
+      "subtotal": 35,
+      "discount": 0,
+      "deliveryFee": 3.49,
+      "tax": 2.8,
+      "total": 41.29,
+      "commissionAmount": 4.9,
+      "restaurantPayout": 30.1,
+      "driverPayout": 4.5,
+      "deliveryAddress": {
+        "label": "Office",
+        "city": "Muqdisho",
+        "lat": 40.7376,
+        "lng": -73.9888,
+        "neighborhood": "Hamar Weyne",
+        "nearbyPlace": "Suuqa Bakaaraha",
+        "landmark": "Agagaarka Via Roma"
+      },
+      "paymentMethod": "cod",
+      "paymentStatus": "paid",
+      "status": "delivered",
+      "progressStep": 6,
+      "customerRated": true,
+      "timeline": [
+        {
+          "status": "pending",
+          "label": "Order placed",
+          "timestamp": "2026-12-18T18:32:25.096Z",
+          "actorRole": "customer"
+        },
+        {
+          "status": "delivered",
+          "label": "Delivered",
+          "timestamp": "2026-12-18T19:32:25.096Z",
+          "actorRole": "driver"
+        }
+      ],
+      "createdAt": "2026-12-18T18:32:25.096Z",
+      "updatedAt": "2026-12-18T19:32:25.096Z",
+      "restaurantPhone": "+252 61 561 9330"
+    },
+    {
+      "id": "ord_seed_4",
+      "orderNumber": "FF-1004",
+      "customerId": "guest_archive_4",
+      "customerName": "Daniel Okafor",
+      "customerPhone": "+1 (555) 552-1824",
+      "restaurantId": "rest_ember",
+      "restaurantName": "Ember Coop",
+      "driverId": null,
+      "driverName": "Archive Courier",
+      "items": [
+        {
+          "productId": "prod_honey_chicken",
+          "name": "Honey Chili Crispy Chicken",
+          "unitPrice": 15.75,
+          "quantity": 3,
+          "lineTotal": 47.25
+        }
+      ],
+      "subtotal": 47.25,
+      "discount": 9.45,
+      "deliveryFee": 2.99,
+      "tax": 3.02,
+      "total": 43.81,
+      "commissionAmount": 7.09,
+      "restaurantPayout": 40.16,
+      "driverPayout": 4.5,
+      "couponCode": "FUSE20",
+      "deliveryAddress": {
+        "label": "Loft",
+        "city": "Muqdisho",
+        "lat": 40.7196,
+        "lng": -73.9614,
+        "neighborhood": "Wadajir",
+        "nearbyPlace": "Isgoyska Soobe",
+        "landmark": "Ka soo horjeedka Rugta Caafimaadka"
+      },
+      "paymentMethod": "card",
+      "paymentStatus": "paid",
+      "status": "delivered",
+      "progressStep": 6,
+      "customerRated": false,
+      "timeline": [
+        {
+          "status": "pending",
+          "label": "Order placed",
+          "timestamp": "2026-12-20T15:32:25.096Z",
+          "actorRole": "customer"
+        },
+        {
+          "status": "delivered",
+          "label": "Delivered",
+          "timestamp": "2026-12-20T16:32:25.096Z",
+          "actorRole": "driver"
+        }
+      ],
+      "createdAt": "2026-12-20T15:32:25.096Z",
+      "updatedAt": "2026-12-20T16:32:25.096Z",
+      "restaurantPhone": "+252 61 570 4118"
+    },
+    {
+      "id": "ord_seed_5",
+      "orderNumber": "FF-1005",
+      "customerId": "guest_archive_5",
+      "customerName": "Nora Lindqvist",
+      "customerPhone": "+1 (555) 812-3041",
+      "restaurantId": "rest_verbena",
+      "restaurantName": "Verbena Pour",
+      "driverId": null,
+      "driverName": "Archive Courier",
+      "items": [
+        {
+          "productId": "prod_mango_cooler",
+          "name": "Mango Passionfruit Cooler",
+          "unitPrice": 6.75,
+          "quantity": 2,
+          "lineTotal": 13.5
+        },
+        {
+          "productId": "prod_hibiscus_tea",
+          "name": "Iced Hibiscus Citrus Tea",
+          "unitPrice": 5.95,
+          "quantity": 2,
+          "lineTotal": 11.9
+        }
+      ],
+      "subtotal": 25.4,
+      "discount": 0,
+      "deliveryFee": 0,
+      "tax": 2.03,
+      "total": 27.43,
+      "commissionAmount": 3.05,
+      "restaurantPayout": 22.35,
+      "driverPayout": 4.5,
+      "couponCode": "FREEDEL",
+      "deliveryAddress": {
+        "label": "Home",
+        "city": "Hargeysa",
+        "lat": 40.7224,
+        "lng": -74.0005,
+        "neighborhood": "26 June",
+        "nearbyPlace": "Jigjiga Yar",
+        "landmark": "Agagaarka Mansoor Hotel"
+      },
+      "paymentMethod": "card",
+      "paymentStatus": "paid",
+      "status": "delivered",
+      "progressStep": 6,
+      "customerRated": false,
+      "timeline": [
+        {
+          "status": "pending",
+          "label": "Order placed",
+          "timestamp": "2026-12-21T17:32:25.096Z",
+          "actorRole": "customer"
+        },
+        {
+          "status": "delivered",
+          "label": "Delivered",
+          "timestamp": "2026-12-21T18:32:25.096Z",
+          "actorRole": "driver"
+        }
+      ],
+      "createdAt": "2026-12-21T17:32:25.096Z",
+      "updatedAt": "2026-12-21T18:32:25.096Z",
+      "restaurantPhone": "+252 61 589 2450"
+    }
+  ],
+  "payments": [],
+  "delivery_assignments": [],
+  "transactions": [],
+  "reviews": [
+    {
+      "id": "rev_1",
+      "orderId": "ord_seed_1",
+      "customerId": "guest_archive_1",
+      "customerName": "Maya Patel",
+      "restaurantId": "rest_forno",
+      "restaurantRating": 5,
+      "driverRating": 5,
+      "comment": "Blistered crust arrived piping hot with fragrant basil. Easily the best neighborhood Margherita.",
+      "createdAt": "2026-12-16T19:32:25.096Z"
+    },
+    {
+      "id": "rev_2",
+      "orderId": "ord_seed_2",
+      "customerId": "guest_archive_2",
+      "customerName": "Liam Chen",
+      "restaurantId": "rest_hearth",
+      "restaurantRating": 5,
+      "driverRating": 5,
+      "comment": "Crispy smash edges held up brilliantly on delivery and the rosemary fries stayed crunchy.",
+      "createdAt": "2026-12-17T19:32:25.096Z"
+    },
+    {
+      "id": "rev_3",
+      "orderId": "ord_seed_3",
+      "customerId": "guest_archive_3",
+      "customerName": "Sofia Alvarez",
+      "restaurantId": "rest_saffron",
+      "restaurantRating": 5,
+      "driverRating": 5,
+      "comment": "Deep saffron aroma right when I opened the stoneware lid. The mint raita balances the spice beautifully.",
+      "createdAt": "2026-12-18T19:32:25.096Z"
+    }
+  ],
+  "coupons": [
+    {
+      "id": "cpn_fuse20",
+      "code": "FUSE20",
+      "title": "20% off orders over $25",
+      "discountType": "percent",
+      "value": 20,
+      "minOrderAmount": 25,
+      "maxDiscount": 12,
+      "usageCount": 14,
+      "usageLimit": 500,
+      "active": true,
+      "expiresAt": "2027-12-31T23:59:59.000Z"
+    },
+    {
+      "id": "cpn_freedel",
+      "code": "FREEDEL",
+      "title": "Free delivery on orders over $18",
+      "discountType": "free_delivery",
+      "value": 0,
+      "minOrderAmount": 18,
+      "usageCount": 29,
+      "usageLimit": 500,
+      "active": true,
+      "expiresAt": "2027-12-31T23:59:59.000Z"
+    },
+    {
+      "id": "cpn_welcome10",
+      "code": "WELCOME10",
+      "title": "10% off any first order",
+      "discountType": "percent",
+      "value": 10,
+      "minOrderAmount": 10,
+      "maxDiscount": 8,
+      "usageCount": 41,
+      "usageLimit": 1000,
+      "active": true,
+      "expiresAt": "2027-12-31T23:59:59.000Z"
+    }
+  ],
+  "banners": [
+    {
+      "id": "ban_hero",
+      "title": "Craft kitchens, delivered warm.",
+      "subtitle": "Order wood-fired pies, saffron rice bowls, and crisp glazed chicken with live step-by-step tracking from kitchen to door.",
+      "ctaText": "Explore kitchens",
+      "imageUrl": "/src/assets/images/hero_foodfuse_spread_1797967621160.jpg",
+      "active": true,
+      "sortOrder": 1
+    }
+  ],
+  "notifications": [
+    {
+      "id": "ntf_68f00b5f40d1",
+      "userId": "usr_ddf509a73e6b",
+      "title": "Welcome to FoodFuse",
+      "message": "Your customer account is active and ready.",
+      "read": false,
+      "createdAt": "2026-12-22T19:38:16.731Z"
+    }
+  ],
+  "support_tickets": [
+    {
+      "id": "tkt_seed_1",
+      "userId": "guest_archive_1",
+      "userName": "Maya Patel",
+      "userRole": "customer",
+      "orderId": "ord_seed_1",
+      "subject": "Extra chili oil request note",
+      "message": "Thanks for delivering early — could restaurants show a spice-level selector on checkout notes?",
+      "status": "open",
+      "createdAt": "2026-12-20T19:32:25.096Z",
+      "updatedAt": "2026-12-20T19:32:25.096Z"
+    }
+  ],
+  "app_settings": {
+    "platformName": "FoodFuse",
+    "defaultDeliveryFee": 2.99,
+    "freeDeliveryThreshold": 45,
+    "defaultCommissionRate": 0.14,
+    "taxRate": 0.08,
+    "driverBasePayout": 4.5,
+    "currency": "USD",
+    "supportEmail": "support@foodfuse.local",
+    "codEnabled": true,
+    "onlinePaymentEnabled": true,
+    "updatedAt": "2026-12-22T19:32:25.095Z",
+    "sosExchangeRate": 27000
+  },
+  "audit_logs": [],
+  "meta": {
+    "adminClaimed": false,
+    "revokedTokens": [],
+    "nextOrderSeq": 1006
+  },
+  "otp_codes": []
+}

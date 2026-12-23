@@ -1,0 +1,6 @@
+{
+  "name": "FoodFuse",
+  "description": "An integrated food delivery platform connecting customers, restaurants, delivery drivers, and administrators with real-time order tracking.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

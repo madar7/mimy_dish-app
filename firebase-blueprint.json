@@ -1,0 +1,189 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated FoodFuse user profile linked to Firebase Auth UID. Email and phone are PII and restricted to owner or admin.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "User display name."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160,
+          "description": "Verified email address (PII)."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["customer", "restaurant", "driver", "admin"],
+          "description": "Application role; self-assigned client creation is locked to customer."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when profile was last updated."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Immutable server timestamp when profile was created."
+        }
+      },
+      "required": ["uid", "displayName", "email", "role", "createdAt", "updatedAt"]
+    },
+    "FeatureCheckReport": {
+      "title": "FeatureCheckReport",
+      "description": "Snapshot record generated when a signed-in user runs the FoodFuse Firebase feature audit.",
+      "type": "object",
+      "properties": {
+        "reportId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Document ID matching ^[a-zA-Z0-9_\\-]+$."
+        },
+        "ownerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID of the user who ran the check."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["running", "completed", "archived"],
+          "description": "Lifecycle status; archived is terminal for non-admins."
+        },
+        "totalChecks": {
+          "type": "number",
+          "description": "Total number of audited feature items."
+        },
+        "passedChecks": {
+          "type": "number",
+          "description": "Number of checks confirmed passing."
+        },
+        "partialChecks": {
+          "type": "number",
+          "description": "Number of checks partially complete or needing external keys."
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 400,
+          "description": "Plain-language audit summary."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Immutable server timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp."
+        }
+      },
+      "required": ["reportId", "ownerUid", "status", "totalChecks", "passedChecks", "partialChecks", "summary", "createdAt", "updatedAt"]
+    },
+    "FeatureCheckItem": {
+      "title": "FeatureCheckItem",
+      "description": "Subcollection item under a FeatureCheckReport representing one FoodFuse module check.",
+      "type": "object",
+      "properties": {
+        "module": {
+          "type": "string",
+          "enum": ["customer", "restaurant", "driver", "admin", "backend", "firebase", "testing"],
+          "description": "FoodFuse module name."
+        },
+        "label": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120,
+          "description": "Feature check label."
+        },
+        "state": {
+          "type": "string",
+          "enum": ["done", "partial", "external"],
+          "description": "Verification status."
+        },
+        "detail": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240,
+          "description": "Concise verification note."
+        },
+        "ownerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Must match parent report ownerUid."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Immutable server timestamp."
+        }
+      },
+      "required": ["module", "label", "state", "detail", "ownerUid", "createdAt"]
+    },
+    "AdminMarker": {
+      "title": "AdminMarker",
+      "description": "Server-managed marker document indicating elevated admin access.",
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "description": "Whether admin marker is active."
+        }
+      },
+      "required": ["enabled"]
+    },
+    "ConnectionProbe": {
+      "title": "ConnectionProbe",
+      "description": "Lightweight read-only document used by client startup testConnection().",
+      "type": "object",
+      "properties": {
+        "ok": {
+          "type": "boolean",
+          "description": "Connectivity probe flag."
+        }
+      },
+      "required": ["ok"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profiles isolated to the owner or admin."
+    },
+    "/feature_checks/{reportId}": {
+      "schema": { "$ref": "#/entities/FeatureCheckReport" },
+      "description": "Firebase feature audit reports scoped strictly to ownerUid or admin."
+    },
+    "/feature_checks/{reportId}/items/{itemId}": {
+      "schema": { "$ref": "#/entities/FeatureCheckItem" },
+      "description": "Individual checklist items belonging to a FeatureCheckReport."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminMarker" },
+      "description": "Read-only admin membership lookup table managed out-of-band."
+    },
+    "/test/connection": {
+      "schema": { "$ref": "#/entities/ConnectionProbe" },
+      "description": "Startup connectivity probe document readable by clients."
+    }
+  }
+}

@@ -1,0 +1,55 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --color-brand-orange: #ff5722;
+  --color-brand-orange-dark: #e64a19;
+  --color-brand-green: #174d38;
+  --color-brand-green-dark: #103828;
+  --color-brand-cream: #fff9f2;
+  --color-brand-gold: #ffc857;
+  --color-brand-charcoal: #242424;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #fff9f2;
+    color: #242424;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  html.dark {
+    background-color: #141311;
+    color: #f5f0e8;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  button, a, select, input, textarea {
+    outline-color: #ff5722;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}

@@ -1,0 +1,203 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 1. Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // ---- Reusable Hardened Primitives ----
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isVerified() && (
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid)) ||
+        request.auth.token.email == 'tarteelnet9@gmail.com'
+      );
+    }
+
+    function isValidUserProfile(data) {
+      return data.keys().hasAll(['uid', 'displayName', 'email', 'role', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'displayName', 'email', 'role', 'createdAt', 'updatedAt'])
+        && isValidId(data.uid)
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 80
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 160
+        && data.role in ['customer', 'restaurant', 'driver', 'admin']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidFeatureCheckReport(data) {
+      return data.keys().hasAll([
+          'reportId', 'ownerUid', 'status', 'totalChecks', 'passedChecks',
+          'partialChecks', 'summary', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'reportId', 'ownerUid', 'status', 'totalChecks', 'passedChecks',
+          'partialChecks', 'summary', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.reportId)
+        && isValidId(data.ownerUid)
+        && data.status in ['running', 'completed', 'archived']
+        && data.totalChecks is number && data.totalChecks >= 0 && data.totalChecks <= 500
+        && data.passedChecks is number && data.passedChecks >= 0 && data.passedChecks <= 500
+        && data.partialChecks is number && data.partialChecks >= 0 && data.partialChecks <= 500
+        && data.summary is string && data.summary.size() >= 1 && data.summary.size() <= 400
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidFeatureCheckItem(data) {
+      return data.keys().hasAll(['module', 'label', 'state', 'detail', 'ownerUid', 'createdAt'])
+        && data.keys().hasOnly(['module', 'label', 'state', 'detail', 'ownerUid', 'createdAt'])
+        && data.module in ['customer', 'restaurant', 'driver', 'admin', 'backend', 'firebase', 'testing']
+        && data.label is string && data.label.size() >= 2 && data.label.size() <= 120
+        && data.state in ['done', 'partial', 'external']
+        && data.detail is string && data.detail.size() >= 1 && data.detail.size() <= 240
+        && isValidId(data.ownerUid)
+        && data.createdAt is timestamp;
+    }
+
+    // ---- Connectivity probe (read-only) ----
+    match /test/connection {
+      allow get: if true;
+      allow list, create, update, delete: if false;
+    }
+
+    // ---- Admin lookup marker (read own marker only; never client-writable) ----
+    match /admins/{uid} {
+      allow get: if isSignedIn() && isValidId(uid) && request.auth.uid == uid;
+      allow list, create, update, delete: if false;
+    }
+
+    // ---- Private User Profiles (PII isolated to owner or admin) ----
+    match /users/{userId} {
+      allow get: if isSignedIn() && isValidId(userId) && (request.auth.uid == userId || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isVerified()
+        && isValidId(userId)
+        && isValidUserProfile(incoming())
+        && incoming().uid == request.auth.uid
+        && userId == request.auth.uid
+        && incoming().email == request.auth.token.email
+        && (incoming().role == 'customer' || isAdmin())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerified()
+        && isValidId(userId)
+        && isValidUserProfile(incoming())
+        && (
+          (
+            request.auth.uid == userId
+            && incoming().uid == existing().uid
+            && incoming().email == existing().email
+            && incoming().role == existing().role
+            && incoming().createdAt == existing().createdAt
+            && incoming().updatedAt == request.time
+            && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'updatedAt'])
+          ) || (
+            isAdmin()
+            && incoming().uid == existing().uid
+            && incoming().createdAt == existing().createdAt
+            && incoming().updatedAt == request.time
+            && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'email', 'role', 'updatedAt'])
+          )
+        );
+      allow delete: if isAdmin() && isValidId(userId);
+    }
+
+    // ---- Feature Check Reports (owner-scoped queries & terminal state lock) ----
+    match /feature_checks/{reportId} {
+      allow get: if isSignedIn()
+        && isValidId(reportId)
+        && (existing().ownerUid == request.auth.uid || isAdmin());
+      allow list: if isSignedIn()
+        && (existing().ownerUid == request.auth.uid || isAdmin());
+      allow create: if isVerified()
+        && isValidId(reportId)
+        && isValidFeatureCheckReport(incoming())
+        && incoming().reportId == reportId
+        && incoming().ownerUid == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerified()
+        && isValidId(reportId)
+        && isValidFeatureCheckReport(incoming())
+        && (
+          (
+            existing().ownerUid == request.auth.uid
+            && existing().status != 'archived'
+            && incoming().ownerUid == existing().ownerUid
+            && incoming().reportId == existing().reportId
+            && incoming().createdAt == existing().createdAt
+            && incoming().updatedAt == request.time
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'status', 'totalChecks', 'passedChecks', 'partialChecks', 'summary', 'updatedAt'
+            ])
+          ) || (
+            isAdmin()
+            && incoming().ownerUid == existing().ownerUid
+            && incoming().reportId == existing().reportId
+            && incoming().createdAt == existing().createdAt
+            && incoming().updatedAt == request.time
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'status', 'totalChecks', 'passedChecks', 'partialChecks', 'summary', 'updatedAt'
+            ])
+          )
+        );
+      allow delete: if isVerified()
+        && isValidId(reportId)
+        && (existing().ownerUid == request.auth.uid || isAdmin());
+
+      // ---- Subcollection guarded by parent Master Gate ----
+      match /items/{itemId} {
+        allow get: if isSignedIn()
+          && isValidId(reportId)
+          && isValidId(itemId)
+          && (
+            get(/databases/$(database)/documents/feature_checks/$(reportId)).data.ownerUid == request.auth.uid
+            || isAdmin()
+          );
+        allow list: if isSignedIn()
+          && isValidId(reportId)
+          && (existing().ownerUid == request.auth.uid || isAdmin());
+        allow create: if isVerified()
+          && isValidId(reportId)
+          && isValidId(itemId)
+          && isValidFeatureCheckItem(incoming())
+          && exists(/databases/$(database)/documents/feature_checks/$(reportId))
+          && incoming().ownerUid == request.auth.uid
+          && get(/databases/$(database)/documents/feature_checks/$(reportId)).data.ownerUid == request.auth.uid
+          && get(/databases/$(database)/documents/feature_checks/$(reportId)).data.status != 'archived'
+          && incoming().createdAt == request.time;
+        allow update: if false;
+        allow delete: if isVerified()
+          && isValidId(reportId)
+          && isValidId(itemId)
+          && (
+            get(/databases/$(database)/documents/feature_checks/$(reportId)).data.ownerUid == request.auth.uid
+            || isAdmin()
+          );
+      }
+    }
+  }
+}
